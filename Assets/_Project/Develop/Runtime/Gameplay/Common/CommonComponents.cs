@@ -1,0 +1,14 @@
+#region
+
+using Runtime.Gameplay.EntitiesCore;
+using UnityEngine;
+
+#endregion
+
+namespace Runtime.Gameplay.Common
+{
+    public class RigidbodyComponent : IEntityComponent
+    {
+        public Rigidbody Value;
+    }
+}
