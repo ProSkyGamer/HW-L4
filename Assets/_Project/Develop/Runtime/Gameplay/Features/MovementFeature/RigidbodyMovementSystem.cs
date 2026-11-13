@@ -11,22 +11,31 @@ namespace Runtime.Gameplay.Features.MovementFeature
 {
     public class RigidbodyMovementSystem : IInitializableSystem, IUpdatableSystem
     {
-        private ReactiveVariable<Vector3> _moveDirection;
-        private ReactiveVariable<float> _moveSpeed;
+        private ReactiveVariable<Vector3> _direction;
+        private ReactiveVariable<float> _speed;
+        private ReactiveVariable<float> _threshold;
+
         private Rigidbody _rigidbody;
 
         public void OnInit(Entity entity)
         {
-            _moveDirection = entity.MoveDirection;
-            _moveSpeed = entity.MoveSpeed;
+            _direction = entity.MoveDirection;
+            _speed = entity.MoveSpeed;
+            _threshold = entity.MovementThreshold;
             _rigidbody = entity.Rigidbody;
         }
 
         public void OnUpdate(float deltaTime)
         {
-            Vector3 velocity = _moveDirection.Value.normalized * _moveSpeed.Value;
+            if (_direction.Value.magnitude <= _threshold.Value)
+            {
+                _rigidbody.velocity = Vector3.zero;
 
-            _rigidbody.velocity = velocity;
+                return;
+            }
+
+            Vector3 moveVector = _direction.Value * _speed.Value;
+            _rigidbody.velocity = moveVector;
         }
     }
 }

@@ -126,10 +126,11 @@ GameObject:
   m_Component:
   - component: {fileID: 9005646776798522568}
   - component: {fileID: 2404944735586039981}
-  - component: {fileID: 6164475087069672889}
-  - component: {fileID: -458241649003663584}
+  - component: {fileID: 6846995191167308431}
+  - component: {fileID: 7683116948327070832}
+  - component: {fileID: -7564422458876006012}
   m_Layer: 0
-  m_Name: TestEntity
+  m_Name: CharacterControllerEntity
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -163,7 +164,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c3ea94f0937a48aaa1dcab9a59028b9b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &6164475087069672889
+--- !u!114 &6846995191167308431
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -172,36 +173,48 @@ MonoBehaviour:
   m_GameObject: {fileID: 6951816271184591286}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ff9bf4ef65424566905cb411042e573c, type: 3}
+  m_Script: {fileID: 11500000, guid: b9688492f11a46a4ab9640d572fe5423, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!54 &-458241649003663584
-Rigidbody:
+  _characterController: {fileID: -7564422458876006012}
+--- !u!114 &7683116948327070832
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6951816271184591286}
-  serializedVersion: 4
-  m_Mass: 1
-  m_Drag: 0
-  m_AngularDrag: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ccf6c9ff9464134bd2c60ecffcd54b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!143 &-7564422458876006012
+CharacterController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6951816271184591286}
+  m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
-  m_Interpolate: 0
-  m_Constraints: 116
-  m_CollisionDetection: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Height: 2
+  m_Radius: 0.5
+  m_SlopeLimit: 45
+  m_StepOffset: 0.3
+  m_SkinWidth: 0.08
+  m_MinMoveDistance: 0.001
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &8548673321438901936
 GameObject:
   m_ObjectHideFlags: 0

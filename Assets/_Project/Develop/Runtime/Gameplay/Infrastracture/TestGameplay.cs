@@ -1,5 +1,6 @@
 #region
 
+using System.Collections.Generic;
 using Runtime.Gameplay.EntitiesCore;
 using Runtime.Infrastructure.DI;
 using UnityEngine;
@@ -13,7 +14,7 @@ public class TestGameplay : MonoBehaviour
 
     private bool _isRunning;
 
-    private Entity _entity;
+    private readonly List<Entity> _entities = new();
 
     public void Initialize(DIContainer container)
     {
@@ -26,7 +27,8 @@ public class TestGameplay : MonoBehaviour
     {
         _isRunning = true;
 
-        _entity = _entitiesFactory.CreateTestEntity(Vector3.zero);
+        _entities.Add(_entitiesFactory.CreateCharacterControllerEntity(new Vector3(-3f, 0f, -3f)));
+        _entities.Add(_entitiesFactory.CreateRigidbodyEntity(new Vector3(3f, 0f, 3f)));
     }
 
     public void Update()
@@ -35,6 +37,11 @@ public class TestGameplay : MonoBehaviour
             return;
 
         Vector3 input = new(Input.GetAxis("Horizontal"), 0, Input.GetAxis("Vertical"));
-        _entity.MoveDirection.Value = input;
+
+        foreach (Entity entity in _entities)
+        {
+            entity.MoveDirection.Value = input;
+            entity.RotationDirection.Value = input;
+        }
     }
 }

@@ -24,16 +24,42 @@ namespace Runtime.Gameplay.EntitiesCore
             _monoEntitiesFactory = _container.Resolve<MonoEntitiesFactory>();
         }
 
-        public Entity CreateTestEntity(Vector3 position)
+        public Entity CreateCharacterControllerEntity(Vector3 position)
         {
             Entity entity = CreateEmpty();
 
-            _monoEntitiesFactory.Create(entity, position, "Entities/TestEntity");
+            _monoEntitiesFactory.Create(entity, position, "Entities/CharacterControllerEntity");
 
             entity.AddMoveDirection()
-                .AddMoveSpeed(new ReactiveVariable<float>(10));
+                .AddMoveSpeed(new ReactiveVariable<float>(10))
+                .AddMovementThreshold(new ReactiveVariable<float>(0.05f))
+                .AddRotationDirection()
+                .AddRotationSpeed(new ReactiveVariable<float>(300f));
 
-            entity.AddSystem(new RigidbodyMovementSystem());
+            entity
+                .AddSystem(new CharacterControllerMovementSystem())
+                .AddSystem(new TransformRotationSystem());
+
+            _entitiesLiveContext.Add(entity);
+
+            return entity;
+        }
+
+        public Entity CreateRigidbodyEntity(Vector3 position)
+        {
+            Entity entity = CreateEmpty();
+
+            _monoEntitiesFactory.Create(entity, position, "Entities/RigidbodyEntity");
+
+            entity.AddMoveDirection()
+                .AddMoveSpeed(new ReactiveVariable<float>(10))
+                .AddMovementThreshold(new ReactiveVariable<float>(0.05f))
+                .AddRotationDirection()
+                .AddRotationSpeed(new ReactiveVariable<float>(300f));
+
+            entity
+                .AddSystem(new RigidbodyMovementSystem())
+                .AddSystem(new RigidbodyRotationSystem());
 
             _entitiesLiveContext.Add(entity);
 
