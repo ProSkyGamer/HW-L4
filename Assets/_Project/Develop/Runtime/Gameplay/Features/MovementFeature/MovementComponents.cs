@@ -1,6 +1,11 @@
+#region
+
 using Runtime.Gameplay.EntitiesCore;
+using Runtime.Utilities.Conditions;
 using Runtime.Utilities.Reactive;
 using UnityEngine;
+
+#endregion
 
 namespace Runtime.Gameplay.Features.MovementFeature
 {
@@ -27,5 +32,15 @@ namespace Runtime.Gameplay.Features.MovementFeature
     public class RotationSpeed : IEntityComponent
     {
         public ReactiveVariable<float> Value;
+    }
+
+    public class CanMove : IEntityComponent
+    {
+        public ICompositeCondition Value;
+    }
+
+    public class CanRotate : IEntityComponent
+    {
+        public ICompositeCondition Value;
     }
 }

@@ -2,6 +2,7 @@
 
 using Runtime.Gameplay.EntitiesCore;
 using Runtime.Gameplay.EntitiesCore.Systems;
+using Runtime.Utilities.Conditions;
 using Runtime.Utilities.Reactive;
 using UnityEngine;
 
@@ -14,9 +15,11 @@ namespace Runtime.Gameplay.Features.MovementFeature
         private ReactiveVariable<Vector3> _direction;
         private ReactiveVariable<float> _speed;
         private Rigidbody _rigidbody;
+        private ICompositeCondition _canRotate;
 
         public void OnInit(Entity entity)
         {
+            _canRotate = entity.CanRotate;
             _direction = entity.RotationDirection;
             _speed = entity.RotationSpeed;
             _rigidbody = entity.Rigidbody;
@@ -24,6 +27,9 @@ namespace Runtime.Gameplay.Features.MovementFeature
 
         public void OnUpdate(float deltaTime)
         {
+            if (_canRotate.Evaluate() == false)
+                return;
+
             if (_direction.Value == Vector3.zero)
                 return;
 

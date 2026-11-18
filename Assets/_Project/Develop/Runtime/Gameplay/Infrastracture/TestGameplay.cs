@@ -1,8 +1,9 @@
 #region
 
-using System.Collections.Generic;
 using Runtime.Gameplay.EntitiesCore;
+using Runtime.Gameplay.Features.Team;
 using Runtime.Infrastructure.DI;
+using Runtime.Utilities.Reactive;
 using UnityEngine;
 
 #endregion
@@ -14,7 +15,8 @@ public class TestGameplay : MonoBehaviour
 
     private bool _isRunning;
 
-    private readonly List<Entity> _entities = new();
+    private Entity _mainHeroEntity;
+    private Entity _enemyEntity;
 
     public void Initialize(DIContainer container)
     {
@@ -25,10 +27,13 @@ public class TestGameplay : MonoBehaviour
 
     public void Run()
     {
-        _isRunning = true;
+        _mainHeroEntity = _entitiesFactory.CreateRigidbodyEntity(new Vector3(3f, 0f, 3f));
+        _mainHeroEntity.AddEntityTeam(new ReactiveVariable<Teams>(Teams.MainCharacter));
 
-        _entities.Add(_entitiesFactory.CreateCharacterControllerEntity(new Vector3(-3f, 0f, -3f)));
-        _entities.Add(_entitiesFactory.CreateRigidbodyEntity(new Vector3(3f, 0f, 3f)));
+        _enemyEntity = _entitiesFactory.CreateGhostEntity(new Vector3(0f, 0f, 0f));
+        _enemyEntity.AddEntityTeam(new ReactiveVariable<Teams>(Teams.Enemies));
+
+        _isRunning = true;
     }
 
     public void Update()
@@ -38,10 +43,10 @@ public class TestGameplay : MonoBehaviour
 
         Vector3 input = new(Input.GetAxis("Horizontal"), 0, Input.GetAxis("Vertical"));
 
-        foreach (Entity entity in _entities)
-        {
-            entity.MoveDirection.Value = input;
-            entity.RotationDirection.Value = input;
-        }
+        _mainHeroEntity.MoveDirection.Value = input;
+        _mainHeroEntity.RotationDirection.Value = input;
+
+        if (Input.GetKeyDown(KeyCode.E))
+            _mainHeroEntity.DealAoEDamageRequest?.Invoke(25f);
     }
 }

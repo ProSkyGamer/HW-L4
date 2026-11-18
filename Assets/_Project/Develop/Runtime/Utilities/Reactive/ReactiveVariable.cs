@@ -7,22 +7,30 @@ using System.Collections.Generic;
 
 namespace Runtime.Utilities.Reactive
 {
-    public class ReactiveVariable<T> : IReadonlyVariable<T> where T : IEquatable<T>
+    public class ReactiveVariable<T> : IReadonlyVariable<T>
     {
         private readonly List<Subscriber<T, T>> _subscribers = new();
         private readonly List<Subscriber<T, T>> _toAdd = new();
         private readonly List<Subscriber<T, T>> _toRemove = new();
 
         private T _value;
+        
+        private readonly IEqualityComparer<T> _comparer;
 
-        public ReactiveVariable()
+        public ReactiveVariable() : this(default)
         {
             _value = default;
         }
 
-        public ReactiveVariable(T value)
+        public ReactiveVariable(T value) : this(value, EqualityComparer<T>.Default)
         {
             _value = value;
+        }
+
+        public ReactiveVariable(T value, IEqualityComparer<T> comparer)
+        {
+            _value = value;
+            _comparer = comparer;
         }
 
         public T Value
@@ -34,7 +42,7 @@ namespace Runtime.Utilities.Reactive
 
                 _value = value;
 
-                if (value.Equals(oldValue) == false)
+                if (_comparer.Equals(oldValue, value) == false)
                     Invoke(oldValue, value);
             }
         }

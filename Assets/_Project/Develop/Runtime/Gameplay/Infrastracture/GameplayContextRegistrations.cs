@@ -18,6 +18,7 @@ namespace Runtime.Gameplay.Infrastracture
 
             container.RegisterAsSingle(CreateEntitiesFactory);
             container.RegisterAsSingle(CreateEntitiesLiveContext);
+            container.RegisterAsSingle(CreateColliderRegistryService);
             container.RegisterAsSingle(CreateMonoEntitiesFactory).NonLazy();
         }
 
@@ -31,9 +32,16 @@ namespace Runtime.Gameplay.Infrastracture
             return new EntitiesLiveContext();
         }
 
+        private static ColliderRegistryService CreateColliderRegistryService(DIContainer c)
+        {
+            return new ColliderRegistryService();
+        }
+
         private static MonoEntitiesFactory CreateMonoEntitiesFactory(DIContainer c)
         {
-            return new MonoEntitiesFactory(c.Resolve<ResourcesAssetsLoader>(), c.Resolve<EntitiesLiveContext>());
+            return new MonoEntitiesFactory(c.Resolve<ResourcesAssetsLoader>(),
+                c.Resolve<EntitiesLiveContext>(),
+                c.Resolve<ColliderRegistryService>());
         }
     }
 }

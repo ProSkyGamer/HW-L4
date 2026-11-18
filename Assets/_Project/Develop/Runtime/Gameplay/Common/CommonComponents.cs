@@ -21,4 +21,9 @@ namespace Runtime.Gameplay.Common
     {
         public Transform Value;
     }
+
+    public class BodyCollider : IEntityComponent
+    {
+        public CapsuleCollider Value;
+    }
 }

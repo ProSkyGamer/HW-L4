@@ -27,4 +27,48 @@ namespace Runtime.Utilities.Reactive
             _onDispose?.Invoke(this);
         }
     }
+
+    public class Subscriber<T> : IDisposable
+    {
+        private readonly Action<T> _handler;
+        private readonly Action<Subscriber<T>> _onDispose;
+
+        public Subscriber(Action<T> handler, Action<Subscriber<T>> onDispose)
+        {
+            _handler = handler;
+            _onDispose = onDispose;
+        }
+
+        public void Invoke(T value)
+        {
+            _handler?.Invoke(value);
+        }
+
+        public void Dispose()
+        {
+            _onDispose?.Invoke(this);
+        }
+    }
+
+    public class Subscriber : IDisposable
+    {
+        private readonly Action _handler;
+        private readonly Action<Subscriber> _onDispose;
+
+        public Subscriber(Action handler, Action<Subscriber> onDispose)
+        {
+            _handler = handler;
+            _onDispose = onDispose;
+        }
+
+        public void Invoke()
+        {
+            _handler?.Invoke();
+        }
+
+        public void Dispose()
+        {
+            _onDispose?.Invoke(this);
+        }
+    }
 }

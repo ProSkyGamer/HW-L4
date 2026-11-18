@@ -15,13 +15,16 @@ namespace Runtime.Gameplay.EntitiesCore.Mono
     {
         private readonly ResourcesAssetsLoader _resourcesAssetsLoader;
         private readonly EntitiesLiveContext _entitiesLiveContext;
+        private readonly ColliderRegistryService _colliderRegistryService;
 
         private readonly Dictionary<Entity, MonoEntity> _entities = new();
 
-        public MonoEntitiesFactory(ResourcesAssetsLoader resourcesAssetsLoader, EntitiesLiveContext entitiesLiveContext)
+        public MonoEntitiesFactory(ResourcesAssetsLoader resourcesAssetsLoader, EntitiesLiveContext entitiesLiveContext,
+            ColliderRegistryService colliderRegistryService)
         {
             _resourcesAssetsLoader = resourcesAssetsLoader;
             _entitiesLiveContext = entitiesLiveContext;
+            _colliderRegistryService = colliderRegistryService;
         }
 
         public void Initialize()
@@ -40,7 +43,7 @@ namespace Runtime.Gameplay.EntitiesCore.Mono
         {
             MonoEntity monoEntity = _entities[entity];
             monoEntity.Cleanup(entity);
-            Object.Destroy(monoEntity);
+            Object.Destroy(monoEntity.gameObject);
         }
 
         public MonoEntity Create(Entity entity, Vector3 position, string path)
@@ -49,7 +52,8 @@ namespace Runtime.Gameplay.EntitiesCore.Mono
 
             MonoEntity viewInstance = Object.Instantiate(prefab, position, Quaternion.identity, null);
 
-            viewInstance.Setup(entity);
+            viewInstance.Initialize(_colliderRegistryService);
+            viewInstance.Link(entity);
 
             _entities.Add(entity, viewInstance);
 
