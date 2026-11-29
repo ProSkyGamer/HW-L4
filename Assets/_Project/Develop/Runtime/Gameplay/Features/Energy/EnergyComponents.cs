@@ -57,4 +57,9 @@ namespace Runtime.Gameplay.Features.Energy
     {
         public ReactiveVariable<int> Value;
     }
+
+    public class ReservedEnergyPercentage : IEntityComponent
+    {
+        public ReactiveVariable<float> Value;
+    }
 }

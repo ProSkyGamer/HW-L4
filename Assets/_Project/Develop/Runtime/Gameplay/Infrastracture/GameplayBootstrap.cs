@@ -3,6 +3,8 @@
 using System;
 using System.Collections;
 using Runtime.Gameplay.EntitiesCore;
+using Runtime.Gameplay.Features.AI.States;
+using Runtime.Gameplay.Infrastracture.GameInput;
 using Runtime.Infrastructure;
 using Runtime.Infrastructure.DI;
 using Runtime.Utilities.CoroutinesManagement;
@@ -21,6 +23,8 @@ namespace Runtime.Gameplay.Infrastracture
 
         private GameplayInputArgs _gameplayInputArgs;
         private EntitiesLiveContext _entitiesLiveContext;
+        private AIBrainsContext _aiBrainsContext;
+        private IInputManager _inputManager;
 
         public override void ProcessRegistrations(DIContainer container, IInputSceneArgs sceneArgs)
         {
@@ -40,6 +44,8 @@ namespace Runtime.Gameplay.Infrastracture
 
             _entitiesLiveContext = _container.Resolve<EntitiesLiveContext>();
             _testGameplay.Initialize(_container);
+            _aiBrainsContext = _container.Resolve<AIBrainsContext>();
+            _inputManager = _container.Resolve<IInputManager>();
 
             yield break;
         }
@@ -49,11 +55,13 @@ namespace Runtime.Gameplay.Infrastracture
             Debug.Log("Старт геймплейной сцены");
 
             _testGameplay.Run();
+            _inputManager.Enable();
         }
 
         private void Update()
         {
             _entitiesLiveContext?.Update(Time.deltaTime);
+            _aiBrainsContext?.Update(Time.deltaTime);
 
             if (Input.GetKeyDown(KeyCode.Space))
             {

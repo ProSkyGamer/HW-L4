@@ -38,4 +38,39 @@ namespace Runtime.Gameplay.Features.Teleportation
     {
         public ICompositeCondition Value;
     }
+
+    public class RandomTeleportRequest : IEntityComponent
+    {
+        public ReactiveEvent Value;
+    }
+
+    public class TargetedTeleportRequest : IEntityComponent
+    {
+        public ReactiveEvent Value;
+    }
+
+    public class TargetedTeleportSpreadAngle : IEntityComponent
+    {
+        public ReactiveVariable<float> Value;
+    }
+
+    public class TeleportMinDistanceToTarget : IEntityComponent
+    {
+        public ReactiveVariable<float> Value;
+    }
+
+    public class TeleportAroundTargetMaxDistance : IEntityComponent
+    {
+        public ReactiveVariable<float> Value;
+    }
+
+    public class AroundTargetTeleportRequest : IEntityComponent
+    {
+        public ReactiveEvent Value;
+    }
+
+    public class AroundTargetTeleportMinSwitchDistance : IEntityComponent
+    {
+        public ReactiveVariable<float> Value;
+    }
 }

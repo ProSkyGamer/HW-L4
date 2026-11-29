@@ -17,7 +17,7 @@ namespace Runtime.Gameplay.EntitiesCore
         private readonly List<IUpdatableSystem> _updateableSystems = new();
         private readonly List<IDisposableSystem> _disposableSystems = new();
 
-        private bool _isInit;
+        public bool IsInit { get; private set; }
 
         public Entity AddComponent<TComponent>(TComponent component) where TComponent : class, IEntityComponent
         {
@@ -64,7 +64,7 @@ namespace Runtime.Gameplay.EntitiesCore
             {
                 _initializableSystems.Add(initializableSystem);
 
-                if (_isInit)
+                if (IsInit)
                     initializableSystem.OnInit(this);
             }
 
@@ -84,12 +84,12 @@ namespace Runtime.Gameplay.EntitiesCore
                 initializableSystem.OnInit(this);
             }
 
-            _isInit = true;
+            IsInit = true;
         }
 
         public void Update(float deltaTime)
         {
-            if (_isInit == false)
+            if (IsInit == false)
                 return;
 
             foreach (IUpdatableSystem updateableSystem in _updateableSystems)
@@ -105,7 +105,7 @@ namespace Runtime.Gameplay.EntitiesCore
                 disposableSystem.OnDispose();
             }
 
-            _isInit = false;
+            IsInit = false;
         }
     }
 }

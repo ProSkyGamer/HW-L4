@@ -43,4 +43,29 @@ namespace Runtime.Gameplay.Features.MovementFeature
     {
         public ICompositeCondition Value;
     }
+
+    public class IsMoving : IEntityComponent
+    {
+        public ReactiveVariable<bool> Value;
+    }
+
+    public class IsRotating : IEntityComponent
+    {
+        public ReactiveVariable<bool> Value;
+    }
+
+    public class IsMovementInputAllowed : IEntityComponent
+    {
+        public ICompositeCondition Value;
+    }
+
+    public class IsRotationInputAllowed : IEntityComponent
+    {
+        public ICompositeCondition Value;
+    }
+
+    public class RotationSensitivity : IEntityComponent
+    {
+        public ReactiveVariable<float> Value;
+    }
 }

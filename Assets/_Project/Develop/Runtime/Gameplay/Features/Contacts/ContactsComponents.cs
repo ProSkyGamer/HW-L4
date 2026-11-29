@@ -43,4 +43,19 @@ namespace Runtime.Gameplay.Features.Contacts
     {
         public Buffer<Entity> Value;
     }
+
+    public class DeathMaskLayer : IEntityComponent
+    {
+        public LayerMask Value;
+    }
+
+    public class IsTouchingDeathMask : IEntityComponent
+    {
+        public ReactiveVariable<bool> Value;
+    }
+
+    public class IsTouchingOtherTeam : IEntityComponent
+    {
+        public ReactiveVariable<bool> Value;
+    }
 }

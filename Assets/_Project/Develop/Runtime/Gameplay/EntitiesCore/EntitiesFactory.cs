@@ -2,12 +2,17 @@
 
 using Runtime.Gameplay.EntitiesCore.Mono;
 using Runtime.Gameplay.Features.ApplyDamage;
+using Runtime.Gameplay.Features.Attack;
+using Runtime.Gameplay.Features.Attack.Shoot;
+using Runtime.Gameplay.Features.ContactDamage;
 using Runtime.Gameplay.Features.Contacts;
 using Runtime.Gameplay.Features.Energy;
 using Runtime.Gameplay.Features.HealthFeature;
 using Runtime.Gameplay.Features.MovementFeature;
 using Runtime.Gameplay.Features.RadiusTakeDamage;
+using Runtime.Gameplay.Features.Team;
 using Runtime.Gameplay.Features.Teleportation;
+using Runtime.Gameplay.Infrastracture.GameInput;
 using Runtime.Infrastructure.DI;
 using Runtime.Utilities;
 using Runtime.Utilities.Conditions;
@@ -24,6 +29,7 @@ namespace Runtime.Gameplay.EntitiesCore
         private readonly EntitiesLiveContext _entitiesLiveContext;
         private readonly MonoEntitiesFactory _monoEntitiesFactory;
         private readonly ColliderRegistryService _colliderRegistryService;
+        private readonly IInputManager _inputManager;
 
         public EntitiesFactory(DIContainer container)
         {
@@ -32,6 +38,7 @@ namespace Runtime.Gameplay.EntitiesCore
             _entitiesLiveContext = _container.Resolve<EntitiesLiveContext>();
             _monoEntitiesFactory = _container.Resolve<MonoEntitiesFactory>();
             _colliderRegistryService = _container.Resolve<ColliderRegistryService>();
+            _inputManager = _container.Resolve<IInputManager>();
         }
 
         public Entity CreateRigidbodyEntity(Vector3 position)
@@ -46,7 +53,8 @@ namespace Runtime.Gameplay.EntitiesCore
             AddAoEDamageSystemTo(entity);
 
             entity
-                .AddContactLayerMask(1 << LayerMask.NameToLayer("Default"));
+                .AddContactLayerMask(Layers.DefaultLayerMask)
+                ;
 
             ICompositeCondition canMove = new CompositeCondition()
                 .Add(new FuncCondition(() => entity.IsDead.Value == false));
@@ -54,9 +62,37 @@ namespace Runtime.Gameplay.EntitiesCore
             ICompositeCondition canRotate = new CompositeCondition()
                 .Add(new FuncCondition(() => entity.IsDead.Value == false));
 
+            ICompositeCondition canStartAttack = new CompositeCondition()
+                .Add(new FuncCondition(() => entity.IsDead.Value == false))
+                .Add(new FuncCondition(() => entity.InAttackProcess.Value == false))
+                .Add(new FuncCondition(() => entity.IsMoving.Value == false))
+                .Add(new FuncCondition(() => entity.InAttackCooldown.Value == false));
+
+            ICompositeCondition mustCancelAttack = new CompositeCondition(LogicOperation.Or)
+                .Add(new FuncCondition(() => entity.IsDead.Value))
+                .Add(new FuncCondition(() => entity.IsMoving.Value));
+
+            ICompositeCondition isMovementInputAllowed = new CompositeCondition()
+                .Add(new FuncCondition(() => true));
+
+            ICompositeCondition isRotationInputAllowed = new CompositeCondition()
+                .Add(new FuncCondition(() => entity.InAttackProcess.Value == false));
+
             entity
                 .AddCanMove(canMove)
-                .AddCanRotate(canRotate);
+                .AddCanRotate(canRotate)
+                .AddCanStartAttack(canStartAttack)
+                .AddMustCancelAttack(mustCancelAttack)
+                .AddIsMovementInputAllowed(isMovementInputAllowed)
+                .AddIsRotationInputAllowed(isRotationInputAllowed)
+                .AddRotationSensitivity(new ReactiveVariable<float>(.05f))
+                ;
+
+            entity
+                .AddSystem(new MovementInputController(_inputManager))
+                .AddSystem(new RotationInputController(_inputManager))
+                .AddSystem(new InputAttackSystem(_inputManager))
+                ;
 
             _entitiesLiveContext.Add(entity);
 
@@ -74,29 +110,20 @@ namespace Runtime.Gameplay.EntitiesCore
             AddRadiusDetectionTo(entity);
             AddAoEDamageSystemTo(entity);
             AddTeleportationSystemTo(entity);
+            AddAttackSystemTo(entity);
 
             entity
-                .AddContactLayerMask(1 << LayerMask.NameToLayer("Default"))
-                .AddFlatRegenerationEnergyAmount(new ReactiveVariable<int>(50))
-                .AddEnergyCostPerTeleport(new ReactiveVariable<int>(25));
-
-            // вот я щас сижу тут и думаю
-            // вот я вынесу сейчас в метод регенерацию энергии
-            // но логично было бы тогда добавить проверку на то мертв ли он
-            // но если допустим у него не будет системы смерти?
-            // добавить проверку по типу HasComponentIsDead? или чисто два разных метода под это сделать?
-            // типо один в котором есть хп, другой в котром нет?
-            // решил передавать просто эти условия напрямую в функцию, как будто так лучше всего
-            // потому что иначе слишком грязно будет получаться что в том, что в другом случае
-            // P.S. решил вообще не добавлять условия, только если они прям локальные для системы
-            // как-будто такой комбинированные подход самый лучший
-
-            // к слову вопрос, как лучше передавать параметры во все эти методы?
-            // заводить отдельные конфиги под каждую систему
-            // и составлять конфиги персонажей из наборов таких конфигов?
-            // или лучше чисто их переменными передавать
-            // пока писал, понял, что первый вариант (с конфигами) звучит логичнее если честно
-            // как-будто он более практичный
+                .AddContactLayerMask(Layers.DefaultLayerMask)
+                .AddFlatRegenerationEnergyAmount(new ReactiveVariable<int>(1))
+                .AddEnergyCostPerTeleport(new ReactiveVariable<int>(25))
+                .AddTargetSelectionRadius(new ReactiveVariable<float>(15f))
+                .AddCurrentTarget()
+                .AddReservedEnergyPercentage(new ReactiveVariable<float>(.4f))
+                .AddAroundTargetTeleportMinSwitchDistance(new ReactiveVariable<float>(10f))
+                .AddTargetedTeleportSpreadAngle(new ReactiveVariable<float>(60f))
+                .AddTeleportMinDistanceToTarget(new ReactiveVariable<float>(2f))
+                .AddTeleportAroundTargetMaxDistance(new ReactiveVariable<float>(3.5f))
+                ;
 
             ICompositeCondition isEnergyRegenerationAvailable = new CompositeCondition()
                 .Add(new FuncCondition(() => entity.CurrentEnergy.Value < entity.MaxEnergy.Value))
@@ -116,8 +143,6 @@ namespace Runtime.Gameplay.EntitiesCore
 
             _entitiesLiveContext.Add(entity);
 
-            Debug.Log($"{entity.CurrentEnergy.Value}");
-
             return entity;
         }
 
@@ -128,7 +153,9 @@ namespace Runtime.Gameplay.EntitiesCore
                 .AddMoveSpeed(new ReactiveVariable<float>(10))
                 .AddRotationSpeed(new ReactiveVariable<float>(300f))
                 .AddMovementThreshold(new ReactiveVariable<float>(0.05f))
-                .AddRotationDirection();
+                .AddRotationDirection()
+                .AddIsMoving()
+                ;
 
             entity
                 .AddSystem(new RigidbodyMovementSystem())
@@ -142,7 +169,9 @@ namespace Runtime.Gameplay.EntitiesCore
                 .AddMoveSpeed(new ReactiveVariable<float>(10))
                 .AddRotationSpeed(new ReactiveVariable<float>(300f))
                 .AddMovementThreshold(new ReactiveVariable<float>(0.05f))
-                .AddRotationDirection();
+                .AddRotationDirection()
+                .AddIsMoving()
+                ;
 
             entity
                 .AddSystem(new CharacterControllerMovementSystem())
@@ -176,6 +205,60 @@ namespace Runtime.Gameplay.EntitiesCore
                 .AddSystem(new DeathSystem())
                 .AddSystem(new SelfReleaseCountdownSystem())
                 .AddSystem(new SelfReleaseSystem(_entitiesLiveContext));
+        }
+
+        public Entity CreateProjectile(Vector3 position, Vector3 direction, float damage, Entity owner)
+        {
+            Entity entity = CreateEmpty();
+
+            _monoEntitiesFactory.Create(entity, position, "Entities/Projectile");
+
+            entity.AddMoveDirection(new ReactiveVariable<Vector3>(direction))
+                .AddMovementThreshold(new ReactiveVariable<float>(.05f))
+                .AddMoveSpeed(new ReactiveVariable<float>(10))
+                .AddRotationDirection()
+                .AddRotationSpeed(new ReactiveVariable<float>(9000f))
+                .AddIsDead()
+                .AddContactLayerMask(Layers.EntitiesLayerMask | Layers.EnviromentLayerMask)
+                .AddBodyContactCollidersBuffer(new Buffer<Collider>(64))
+                .AddBodyContactEntitiesBuffer(new Buffer<Entity>(64))
+                .AddBodyContactDamage(new ReactiveVariable<float>(damage))
+                .AddDeathMaskLayer(Layers.EntitiesLayerMask)
+                .AddIsTouchingDeathMask()
+                .AddEntityTeam(new ReactiveVariable<Teams>(owner.EntityTeam.Value))
+                .AddIsTouchingOtherTeam();
+
+            ICompositeCondition canMove = new CompositeCondition()
+                .Add(new FuncCondition(() => entity.IsDead.Value == false));
+
+            ICompositeCondition canRotate = new CompositeCondition()
+                .Add(new FuncCondition(() => entity.IsDead.Value == false));
+
+            ICompositeCondition mustDie = new CompositeCondition(LogicOperation.Or)
+                .Add(new FuncCondition(() => entity.IsTouchingDeathMask.Value))
+                .Add(new FuncCondition(() => entity.IsTouchingOtherTeam.Value));
+
+            ICompositeCondition mustSelfRealise = new CompositeCondition()
+                .Add(new FuncCondition(() => entity.IsDead.Value));
+
+            entity.AddCanMove(canMove)
+                .AddCanRotate(canRotate)
+                .AddMustDie(mustDie)
+                .AddMustSelfRelease(mustSelfRealise);
+
+            entity.AddSystem(new RigidbodyMovementSystem())
+                .AddSystem(new RigidbodyRotationSystem())
+                .AddSystem(new BodyContactColliderDetectionSystem())
+                .AddSystem(new BodyContactEntitiesConversionSystem(_colliderRegistryService))
+                .AddSystem(new DealDamageOnContactSystem())
+                .AddSystem(new DeathMaskTouchDetectionSystem())
+                .AddSystem(new OtherTeamTouchDetectionSystem())
+                .AddSystem(new DeathSystem())
+                .AddSystem(new SelfReleaseSystem(_entitiesLiveContext));
+
+            _entitiesLiveContext.Add(entity);
+
+            return entity;
         }
 
         private void AddRadiusDetectionTo(Entity entity)
@@ -226,7 +309,11 @@ namespace Runtime.Gameplay.EntitiesCore
                 .AddTeleportRadius(new ReactiveVariable<float>(5f))
                 .AddTeleportInitialCooldown(new ReactiveVariable<float>(5f))
                 .AddTeleportationCurrentCooldown()
-                .AddTeleportInitiatedEvent();
+                .AddTeleportInitiatedEvent()
+                .AddRandomTeleportRequest()
+                .AddTargetedTeleportRequest()
+                .AddAroundTargetTeleportRequest()
+                ;
 
             ICompositeCondition canTeleportNow = new CompositeCondition()
                 .Add(new FuncCondition(() => entity.TeleportationCurrentCooldown.Value <= 0));
@@ -236,7 +323,39 @@ namespace Runtime.Gameplay.EntitiesCore
 
             entity
                 .AddSystem(new TeleportationCooldownProcessSystem())
-                .AddSystem(new TeleportationSystem());
+                .AddSystem(new RandomTeleportationSystem())
+                .AddSystem(new TargetedTeleportationSystem())
+                .AddSystem(new AroundTargetTeleportationSystem())
+                ;
+        }
+
+        private void AddAttackSystemTo(Entity entity)
+        {
+            entity
+                .AddAttackProcessInitialTime(new ReactiveVariable<float>(3f))
+                .AddAttackProcessCurrentTime()
+                .AddInAttackProcess()
+                .AddStartAttackRequest()
+                .AddStartAttackEvent()
+                .AddEndAttackEvent()
+                .AddAttackDelayTime(new ReactiveVariable<float>(2f))
+                .AddAttackDelayEndEvent()
+                .AddInstantAttackDamage(new ReactiveVariable<float>(25f))
+                .AddAttackCancelledEvent()
+                .AddAttackCooldownInitialTime(new ReactiveVariable<float>(3f))
+                .AddAttackCooldownCurrentTime()
+                .AddInAttackCooldown()
+                ;
+
+            entity
+                .AddSystem(new AttackCancelSystem())
+                .AddSystem(new StartAttackSystem())
+                .AddSystem(new AttackProcessTimerSystem())
+                .AddSystem(new AttackDelayEndTriggerSystem())
+                .AddSystem(new EndAttackSystem())
+                .AddSystem(new AttackCooldownTimerSystem())
+                .AddSystem(new InstantShootSystem(this))
+                ;
         }
 
         private static Entity CreateEmpty()

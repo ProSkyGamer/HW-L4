@@ -136,6 +136,174 @@ namespace Runtime.Gameplay.EntitiesCore
 			return AddComponent(new Runtime.Gameplay.Features.Teleportation.CanTeleportNow() {Value = value});
 		}
 
+		public Runtime.Gameplay.Features.Teleportation.RandomTeleportRequest RandomTeleportRequestC => GetComponent<Runtime.Gameplay.Features.Teleportation.RandomTeleportRequest>();
+
+		public Runtime.Utilities.Reactive.ReactiveEvent RandomTeleportRequest => RandomTeleportRequestC.Value;
+
+		public bool TryGetRandomTeleportRequest(out Runtime.Utilities.Reactive.ReactiveEvent value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.Teleportation.RandomTeleportRequest component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Reactive.ReactiveEvent);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddRandomTeleportRequest()
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Teleportation.RandomTeleportRequest() { Value = new Runtime.Utilities.Reactive.ReactiveEvent() }); 
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddRandomTeleportRequest(Runtime.Utilities.Reactive.ReactiveEvent value)
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Teleportation.RandomTeleportRequest() {Value = value});
+		}
+
+		public Runtime.Gameplay.Features.Teleportation.TargetedTeleportRequest TargetedTeleportRequestC => GetComponent<Runtime.Gameplay.Features.Teleportation.TargetedTeleportRequest>();
+
+		public Runtime.Utilities.Reactive.ReactiveEvent TargetedTeleportRequest => TargetedTeleportRequestC.Value;
+
+		public bool TryGetTargetedTeleportRequest(out Runtime.Utilities.Reactive.ReactiveEvent value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.Teleportation.TargetedTeleportRequest component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Reactive.ReactiveEvent);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddTargetedTeleportRequest()
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Teleportation.TargetedTeleportRequest() { Value = new Runtime.Utilities.Reactive.ReactiveEvent() }); 
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddTargetedTeleportRequest(Runtime.Utilities.Reactive.ReactiveEvent value)
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Teleportation.TargetedTeleportRequest() {Value = value});
+		}
+
+		public Runtime.Gameplay.Features.Teleportation.TargetedTeleportSpreadAngle TargetedTeleportSpreadAngleC => GetComponent<Runtime.Gameplay.Features.Teleportation.TargetedTeleportSpreadAngle>();
+
+		public Runtime.Utilities.Reactive.ReactiveVariable<System.Single> TargetedTeleportSpreadAngle => TargetedTeleportSpreadAngleC.Value;
+
+		public bool TryGetTargetedTeleportSpreadAngle(out Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.Teleportation.TargetedTeleportSpreadAngle component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Reactive.ReactiveVariable<System.Single>);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddTargetedTeleportSpreadAngle()
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Teleportation.TargetedTeleportSpreadAngle() { Value = new Runtime.Utilities.Reactive.ReactiveVariable<System.Single>() }); 
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddTargetedTeleportSpreadAngle(Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Teleportation.TargetedTeleportSpreadAngle() {Value = value});
+		}
+
+		public Runtime.Gameplay.Features.Teleportation.TeleportMinDistanceToTarget TeleportMinDistanceToTargetC => GetComponent<Runtime.Gameplay.Features.Teleportation.TeleportMinDistanceToTarget>();
+
+		public Runtime.Utilities.Reactive.ReactiveVariable<System.Single> TeleportMinDistanceToTarget => TeleportMinDistanceToTargetC.Value;
+
+		public bool TryGetTeleportMinDistanceToTarget(out Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.Teleportation.TeleportMinDistanceToTarget component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Reactive.ReactiveVariable<System.Single>);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddTeleportMinDistanceToTarget()
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Teleportation.TeleportMinDistanceToTarget() { Value = new Runtime.Utilities.Reactive.ReactiveVariable<System.Single>() }); 
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddTeleportMinDistanceToTarget(Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Teleportation.TeleportMinDistanceToTarget() {Value = value});
+		}
+
+		public Runtime.Gameplay.Features.Teleportation.TeleportAroundTargetMaxDistance TeleportAroundTargetMaxDistanceC => GetComponent<Runtime.Gameplay.Features.Teleportation.TeleportAroundTargetMaxDistance>();
+
+		public Runtime.Utilities.Reactive.ReactiveVariable<System.Single> TeleportAroundTargetMaxDistance => TeleportAroundTargetMaxDistanceC.Value;
+
+		public bool TryGetTeleportAroundTargetMaxDistance(out Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.Teleportation.TeleportAroundTargetMaxDistance component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Reactive.ReactiveVariable<System.Single>);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddTeleportAroundTargetMaxDistance()
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Teleportation.TeleportAroundTargetMaxDistance() { Value = new Runtime.Utilities.Reactive.ReactiveVariable<System.Single>() }); 
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddTeleportAroundTargetMaxDistance(Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Teleportation.TeleportAroundTargetMaxDistance() {Value = value});
+		}
+
+		public Runtime.Gameplay.Features.Teleportation.AroundTargetTeleportRequest AroundTargetTeleportRequestC => GetComponent<Runtime.Gameplay.Features.Teleportation.AroundTargetTeleportRequest>();
+
+		public Runtime.Utilities.Reactive.ReactiveEvent AroundTargetTeleportRequest => AroundTargetTeleportRequestC.Value;
+
+		public bool TryGetAroundTargetTeleportRequest(out Runtime.Utilities.Reactive.ReactiveEvent value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.Teleportation.AroundTargetTeleportRequest component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Reactive.ReactiveEvent);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddAroundTargetTeleportRequest()
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Teleportation.AroundTargetTeleportRequest() { Value = new Runtime.Utilities.Reactive.ReactiveEvent() }); 
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddAroundTargetTeleportRequest(Runtime.Utilities.Reactive.ReactiveEvent value)
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Teleportation.AroundTargetTeleportRequest() {Value = value});
+		}
+
+		public Runtime.Gameplay.Features.Teleportation.AroundTargetTeleportMinSwitchDistance AroundTargetTeleportMinSwitchDistanceC => GetComponent<Runtime.Gameplay.Features.Teleportation.AroundTargetTeleportMinSwitchDistance>();
+
+		public Runtime.Utilities.Reactive.ReactiveVariable<System.Single> AroundTargetTeleportMinSwitchDistance => AroundTargetTeleportMinSwitchDistanceC.Value;
+
+		public bool TryGetAroundTargetTeleportMinSwitchDistance(out Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.Teleportation.AroundTargetTeleportMinSwitchDistance component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Reactive.ReactiveVariable<System.Single>);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddAroundTargetTeleportMinSwitchDistance()
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Teleportation.AroundTargetTeleportMinSwitchDistance() { Value = new Runtime.Utilities.Reactive.ReactiveVariable<System.Single>() }); 
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddAroundTargetTeleportMinSwitchDistance(Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Teleportation.AroundTargetTeleportMinSwitchDistance() {Value = value});
+		}
+
 		public Runtime.Gameplay.Features.Team.EntityTeam EntityTeamC => GetComponent<Runtime.Gameplay.Features.Team.EntityTeam>();
 
 		public Runtime.Utilities.Reactive.ReactiveVariable<Runtime.Gameplay.Features.Team.Teams> EntityTeam => EntityTeamC.Value;
@@ -158,6 +326,54 @@ namespace Runtime.Gameplay.EntitiesCore
 		public Runtime.Gameplay.EntitiesCore.Entity AddEntityTeam(Runtime.Utilities.Reactive.ReactiveVariable<Runtime.Gameplay.Features.Team.Teams> value)
 		{
 			return AddComponent(new Runtime.Gameplay.Features.Team.EntityTeam() {Value = value});
+		}
+
+		public Runtime.Gameplay.Features.TargetSelection.TargetSelectionRadius TargetSelectionRadiusC => GetComponent<Runtime.Gameplay.Features.TargetSelection.TargetSelectionRadius>();
+
+		public Runtime.Utilities.Reactive.ReactiveVariable<System.Single> TargetSelectionRadius => TargetSelectionRadiusC.Value;
+
+		public bool TryGetTargetSelectionRadius(out Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.TargetSelection.TargetSelectionRadius component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Reactive.ReactiveVariable<System.Single>);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddTargetSelectionRadius()
+		{
+			return AddComponent(new Runtime.Gameplay.Features.TargetSelection.TargetSelectionRadius() { Value = new Runtime.Utilities.Reactive.ReactiveVariable<System.Single>() }); 
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddTargetSelectionRadius(Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			return AddComponent(new Runtime.Gameplay.Features.TargetSelection.TargetSelectionRadius() {Value = value});
+		}
+
+		public Runtime.Gameplay.Features.TargetSelection.CurrentTarget CurrentTargetC => GetComponent<Runtime.Gameplay.Features.TargetSelection.CurrentTarget>();
+
+		public Runtime.Utilities.Reactive.ReactiveVariable<Runtime.Gameplay.EntitiesCore.Entity> CurrentTarget => CurrentTargetC.Value;
+
+		public bool TryGetCurrentTarget(out Runtime.Utilities.Reactive.ReactiveVariable<Runtime.Gameplay.EntitiesCore.Entity> value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.TargetSelection.CurrentTarget component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Reactive.ReactiveVariable<Runtime.Gameplay.EntitiesCore.Entity>);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddCurrentTarget()
+		{
+			return AddComponent(new Runtime.Gameplay.Features.TargetSelection.CurrentTarget() { Value = new Runtime.Utilities.Reactive.ReactiveVariable<Runtime.Gameplay.EntitiesCore.Entity>() }); 
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddCurrentTarget(Runtime.Utilities.Reactive.ReactiveVariable<Runtime.Gameplay.EntitiesCore.Entity> value)
+		{
+			return AddComponent(new Runtime.Gameplay.Features.TargetSelection.CurrentTarget() {Value = value});
 		}
 
 		public Runtime.Gameplay.Features.MovementFeature.MoveSpeed MoveSpeedC => GetComponent<Runtime.Gameplay.Features.MovementFeature.MoveSpeed>();
@@ -316,6 +532,116 @@ namespace Runtime.Gameplay.EntitiesCore
 		public Runtime.Gameplay.EntitiesCore.Entity AddCanRotate(Runtime.Utilities.Conditions.ICompositeCondition value)
 		{
 			return AddComponent(new Runtime.Gameplay.Features.MovementFeature.CanRotate() {Value = value});
+		}
+
+		public Runtime.Gameplay.Features.MovementFeature.IsMoving IsMovingC => GetComponent<Runtime.Gameplay.Features.MovementFeature.IsMoving>();
+
+		public Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean> IsMoving => IsMovingC.Value;
+
+		public bool TryGetIsMoving(out Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean> value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.MovementFeature.IsMoving component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean>);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddIsMoving()
+		{
+			return AddComponent(new Runtime.Gameplay.Features.MovementFeature.IsMoving() { Value = new Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean>() }); 
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddIsMoving(Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean> value)
+		{
+			return AddComponent(new Runtime.Gameplay.Features.MovementFeature.IsMoving() {Value = value});
+		}
+
+		public Runtime.Gameplay.Features.MovementFeature.IsRotating IsRotatingC => GetComponent<Runtime.Gameplay.Features.MovementFeature.IsRotating>();
+
+		public Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean> IsRotating => IsRotatingC.Value;
+
+		public bool TryGetIsRotating(out Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean> value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.MovementFeature.IsRotating component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean>);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddIsRotating()
+		{
+			return AddComponent(new Runtime.Gameplay.Features.MovementFeature.IsRotating() { Value = new Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean>() }); 
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddIsRotating(Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean> value)
+		{
+			return AddComponent(new Runtime.Gameplay.Features.MovementFeature.IsRotating() {Value = value});
+		}
+
+		public Runtime.Gameplay.Features.MovementFeature.IsMovementInputAllowed IsMovementInputAllowedC => GetComponent<Runtime.Gameplay.Features.MovementFeature.IsMovementInputAllowed>();
+
+		public Runtime.Utilities.Conditions.ICompositeCondition IsMovementInputAllowed => IsMovementInputAllowedC.Value;
+
+		public bool TryGetIsMovementInputAllowed(out Runtime.Utilities.Conditions.ICompositeCondition value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.MovementFeature.IsMovementInputAllowed component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Conditions.ICompositeCondition);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddIsMovementInputAllowed(Runtime.Utilities.Conditions.ICompositeCondition value)
+		{
+			return AddComponent(new Runtime.Gameplay.Features.MovementFeature.IsMovementInputAllowed() {Value = value});
+		}
+
+		public Runtime.Gameplay.Features.MovementFeature.IsRotationInputAllowed IsRotationInputAllowedC => GetComponent<Runtime.Gameplay.Features.MovementFeature.IsRotationInputAllowed>();
+
+		public Runtime.Utilities.Conditions.ICompositeCondition IsRotationInputAllowed => IsRotationInputAllowedC.Value;
+
+		public bool TryGetIsRotationInputAllowed(out Runtime.Utilities.Conditions.ICompositeCondition value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.MovementFeature.IsRotationInputAllowed component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Conditions.ICompositeCondition);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddIsRotationInputAllowed(Runtime.Utilities.Conditions.ICompositeCondition value)
+		{
+			return AddComponent(new Runtime.Gameplay.Features.MovementFeature.IsRotationInputAllowed() {Value = value});
+		}
+
+		public Runtime.Gameplay.Features.MovementFeature.RotationSensitivity RotationSensitivityC => GetComponent<Runtime.Gameplay.Features.MovementFeature.RotationSensitivity>();
+
+		public Runtime.Utilities.Reactive.ReactiveVariable<System.Single> RotationSensitivity => RotationSensitivityC.Value;
+
+		public bool TryGetRotationSensitivity(out Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.MovementFeature.RotationSensitivity component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Reactive.ReactiveVariable<System.Single>);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddRotationSensitivity()
+		{
+			return AddComponent(new Runtime.Gameplay.Features.MovementFeature.RotationSensitivity() { Value = new Runtime.Utilities.Reactive.ReactiveVariable<System.Single>() }); 
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddRotationSensitivity(Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			return AddComponent(new Runtime.Gameplay.Features.MovementFeature.RotationSensitivity() {Value = value});
 		}
 
 		public Runtime.Gameplay.Features.HealthFeature.CurrentHealth CurrentHealthC => GetComponent<Runtime.Gameplay.Features.HealthFeature.CurrentHealth>();
@@ -730,6 +1056,30 @@ namespace Runtime.Gameplay.EntitiesCore
 			return AddComponent(new Runtime.Gameplay.Features.Energy.EnergyCostPerTeleport() {Value = value});
 		}
 
+		public Runtime.Gameplay.Features.Energy.ReservedEnergyPercentage ReservedEnergyPercentageC => GetComponent<Runtime.Gameplay.Features.Energy.ReservedEnergyPercentage>();
+
+		public Runtime.Utilities.Reactive.ReactiveVariable<System.Single> ReservedEnergyPercentage => ReservedEnergyPercentageC.Value;
+
+		public bool TryGetReservedEnergyPercentage(out Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.Energy.ReservedEnergyPercentage component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Reactive.ReactiveVariable<System.Single>);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddReservedEnergyPercentage()
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Energy.ReservedEnergyPercentage() { Value = new Runtime.Utilities.Reactive.ReactiveVariable<System.Single>() }); 
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddReservedEnergyPercentage(Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Energy.ReservedEnergyPercentage() {Value = value});
+		}
+
 		public Runtime.Gameplay.Features.Contacts.BodyContactCollidersBuffer BodyContactCollidersBufferC => GetComponent<Runtime.Gameplay.Features.Contacts.BodyContactCollidersBuffer>();
 
 		public Runtime.Utilities.Buffer<UnityEngine.Collider> BodyContactCollidersBuffer => BodyContactCollidersBufferC.Value;
@@ -871,6 +1221,466 @@ namespace Runtime.Gameplay.EntitiesCore
 		public Runtime.Gameplay.EntitiesCore.Entity AddRadiusContactEntitiesBuffer(Runtime.Utilities.Buffer<Runtime.Gameplay.EntitiesCore.Entity> value)
 		{
 			return AddComponent(new Runtime.Gameplay.Features.Contacts.RadiusContactEntitiesBuffer() {Value = value});
+		}
+
+		public Runtime.Gameplay.Features.Contacts.DeathMaskLayer DeathMaskLayerC => GetComponent<Runtime.Gameplay.Features.Contacts.DeathMaskLayer>();
+
+		public UnityEngine.LayerMask DeathMaskLayer => DeathMaskLayerC.Value;
+
+		public bool TryGetDeathMaskLayer(out UnityEngine.LayerMask value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.Contacts.DeathMaskLayer component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(UnityEngine.LayerMask);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddDeathMaskLayer(UnityEngine.LayerMask value)
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Contacts.DeathMaskLayer() {Value = value});
+		}
+
+		public Runtime.Gameplay.Features.Contacts.IsTouchingDeathMask IsTouchingDeathMaskC => GetComponent<Runtime.Gameplay.Features.Contacts.IsTouchingDeathMask>();
+
+		public Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean> IsTouchingDeathMask => IsTouchingDeathMaskC.Value;
+
+		public bool TryGetIsTouchingDeathMask(out Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean> value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.Contacts.IsTouchingDeathMask component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean>);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddIsTouchingDeathMask()
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Contacts.IsTouchingDeathMask() { Value = new Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean>() }); 
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddIsTouchingDeathMask(Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean> value)
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Contacts.IsTouchingDeathMask() {Value = value});
+		}
+
+		public Runtime.Gameplay.Features.Contacts.IsTouchingOtherTeam IsTouchingOtherTeamC => GetComponent<Runtime.Gameplay.Features.Contacts.IsTouchingOtherTeam>();
+
+		public Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean> IsTouchingOtherTeam => IsTouchingOtherTeamC.Value;
+
+		public bool TryGetIsTouchingOtherTeam(out Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean> value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.Contacts.IsTouchingOtherTeam component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean>);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddIsTouchingOtherTeam()
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Contacts.IsTouchingOtherTeam() { Value = new Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean>() }); 
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddIsTouchingOtherTeam(Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean> value)
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Contacts.IsTouchingOtherTeam() {Value = value});
+		}
+
+		public Runtime.Gameplay.Features.ContactDamage.BodyContactDamage BodyContactDamageC => GetComponent<Runtime.Gameplay.Features.ContactDamage.BodyContactDamage>();
+
+		public Runtime.Utilities.Reactive.ReactiveVariable<System.Single> BodyContactDamage => BodyContactDamageC.Value;
+
+		public bool TryGetBodyContactDamage(out Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.ContactDamage.BodyContactDamage component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Reactive.ReactiveVariable<System.Single>);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddBodyContactDamage()
+		{
+			return AddComponent(new Runtime.Gameplay.Features.ContactDamage.BodyContactDamage() { Value = new Runtime.Utilities.Reactive.ReactiveVariable<System.Single>() }); 
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddBodyContactDamage(Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			return AddComponent(new Runtime.Gameplay.Features.ContactDamage.BodyContactDamage() {Value = value});
+		}
+
+		public Runtime.Gameplay.Features.Attack.StartAttackRequest StartAttackRequestC => GetComponent<Runtime.Gameplay.Features.Attack.StartAttackRequest>();
+
+		public Runtime.Utilities.Reactive.ReactiveEvent StartAttackRequest => StartAttackRequestC.Value;
+
+		public bool TryGetStartAttackRequest(out Runtime.Utilities.Reactive.ReactiveEvent value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.Attack.StartAttackRequest component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Reactive.ReactiveEvent);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddStartAttackRequest()
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Attack.StartAttackRequest() { Value = new Runtime.Utilities.Reactive.ReactiveEvent() }); 
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddStartAttackRequest(Runtime.Utilities.Reactive.ReactiveEvent value)
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Attack.StartAttackRequest() {Value = value});
+		}
+
+		public Runtime.Gameplay.Features.Attack.StartAttackEvent StartAttackEventC => GetComponent<Runtime.Gameplay.Features.Attack.StartAttackEvent>();
+
+		public Runtime.Utilities.Reactive.ReactiveEvent StartAttackEvent => StartAttackEventC.Value;
+
+		public bool TryGetStartAttackEvent(out Runtime.Utilities.Reactive.ReactiveEvent value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.Attack.StartAttackEvent component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Reactive.ReactiveEvent);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddStartAttackEvent()
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Attack.StartAttackEvent() { Value = new Runtime.Utilities.Reactive.ReactiveEvent() }); 
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddStartAttackEvent(Runtime.Utilities.Reactive.ReactiveEvent value)
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Attack.StartAttackEvent() {Value = value});
+		}
+
+		public Runtime.Gameplay.Features.Attack.EndAttackEvent EndAttackEventC => GetComponent<Runtime.Gameplay.Features.Attack.EndAttackEvent>();
+
+		public Runtime.Utilities.Reactive.ReactiveEvent EndAttackEvent => EndAttackEventC.Value;
+
+		public bool TryGetEndAttackEvent(out Runtime.Utilities.Reactive.ReactiveEvent value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.Attack.EndAttackEvent component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Reactive.ReactiveEvent);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddEndAttackEvent()
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Attack.EndAttackEvent() { Value = new Runtime.Utilities.Reactive.ReactiveEvent() }); 
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddEndAttackEvent(Runtime.Utilities.Reactive.ReactiveEvent value)
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Attack.EndAttackEvent() {Value = value});
+		}
+
+		public Runtime.Gameplay.Features.Attack.AttackProcessInitialTime AttackProcessInitialTimeC => GetComponent<Runtime.Gameplay.Features.Attack.AttackProcessInitialTime>();
+
+		public Runtime.Utilities.Reactive.ReactiveVariable<System.Single> AttackProcessInitialTime => AttackProcessInitialTimeC.Value;
+
+		public bool TryGetAttackProcessInitialTime(out Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.Attack.AttackProcessInitialTime component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Reactive.ReactiveVariable<System.Single>);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddAttackProcessInitialTime()
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Attack.AttackProcessInitialTime() { Value = new Runtime.Utilities.Reactive.ReactiveVariable<System.Single>() }); 
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddAttackProcessInitialTime(Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Attack.AttackProcessInitialTime() {Value = value});
+		}
+
+		public Runtime.Gameplay.Features.Attack.AttackProcessCurrentTime AttackProcessCurrentTimeC => GetComponent<Runtime.Gameplay.Features.Attack.AttackProcessCurrentTime>();
+
+		public Runtime.Utilities.Reactive.ReactiveVariable<System.Single> AttackProcessCurrentTime => AttackProcessCurrentTimeC.Value;
+
+		public bool TryGetAttackProcessCurrentTime(out Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.Attack.AttackProcessCurrentTime component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Reactive.ReactiveVariable<System.Single>);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddAttackProcessCurrentTime()
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Attack.AttackProcessCurrentTime() { Value = new Runtime.Utilities.Reactive.ReactiveVariable<System.Single>() }); 
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddAttackProcessCurrentTime(Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Attack.AttackProcessCurrentTime() {Value = value});
+		}
+
+		public Runtime.Gameplay.Features.Attack.InAttackProcess InAttackProcessC => GetComponent<Runtime.Gameplay.Features.Attack.InAttackProcess>();
+
+		public Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean> InAttackProcess => InAttackProcessC.Value;
+
+		public bool TryGetInAttackProcess(out Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean> value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.Attack.InAttackProcess component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean>);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddInAttackProcess()
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Attack.InAttackProcess() { Value = new Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean>() }); 
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddInAttackProcess(Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean> value)
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Attack.InAttackProcess() {Value = value});
+		}
+
+		public Runtime.Gameplay.Features.Attack.CanStartAttack CanStartAttackC => GetComponent<Runtime.Gameplay.Features.Attack.CanStartAttack>();
+
+		public Runtime.Utilities.Conditions.ICompositeCondition CanStartAttack => CanStartAttackC.Value;
+
+		public bool TryGetCanStartAttack(out Runtime.Utilities.Conditions.ICompositeCondition value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.Attack.CanStartAttack component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Conditions.ICompositeCondition);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddCanStartAttack(Runtime.Utilities.Conditions.ICompositeCondition value)
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Attack.CanStartAttack() {Value = value});
+		}
+
+		public Runtime.Gameplay.Features.Attack.AttackDelayTime AttackDelayTimeC => GetComponent<Runtime.Gameplay.Features.Attack.AttackDelayTime>();
+
+		public Runtime.Utilities.Reactive.ReactiveVariable<System.Single> AttackDelayTime => AttackDelayTimeC.Value;
+
+		public bool TryGetAttackDelayTime(out Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.Attack.AttackDelayTime component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Reactive.ReactiveVariable<System.Single>);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddAttackDelayTime()
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Attack.AttackDelayTime() { Value = new Runtime.Utilities.Reactive.ReactiveVariable<System.Single>() }); 
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddAttackDelayTime(Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Attack.AttackDelayTime() {Value = value});
+		}
+
+		public Runtime.Gameplay.Features.Attack.AttackDelayEndEvent AttackDelayEndEventC => GetComponent<Runtime.Gameplay.Features.Attack.AttackDelayEndEvent>();
+
+		public Runtime.Utilities.Reactive.ReactiveEvent AttackDelayEndEvent => AttackDelayEndEventC.Value;
+
+		public bool TryGetAttackDelayEndEvent(out Runtime.Utilities.Reactive.ReactiveEvent value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.Attack.AttackDelayEndEvent component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Reactive.ReactiveEvent);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddAttackDelayEndEvent()
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Attack.AttackDelayEndEvent() { Value = new Runtime.Utilities.Reactive.ReactiveEvent() }); 
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddAttackDelayEndEvent(Runtime.Utilities.Reactive.ReactiveEvent value)
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Attack.AttackDelayEndEvent() {Value = value});
+		}
+
+		public Runtime.Gameplay.Features.Attack.InstantAttackDamage InstantAttackDamageC => GetComponent<Runtime.Gameplay.Features.Attack.InstantAttackDamage>();
+
+		public Runtime.Utilities.Reactive.ReactiveVariable<System.Single> InstantAttackDamage => InstantAttackDamageC.Value;
+
+		public bool TryGetInstantAttackDamage(out Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.Attack.InstantAttackDamage component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Reactive.ReactiveVariable<System.Single>);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddInstantAttackDamage()
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Attack.InstantAttackDamage() { Value = new Runtime.Utilities.Reactive.ReactiveVariable<System.Single>() }); 
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddInstantAttackDamage(Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Attack.InstantAttackDamage() {Value = value});
+		}
+
+		public Runtime.Gameplay.Features.Attack.ShootPoint ShootPointC => GetComponent<Runtime.Gameplay.Features.Attack.ShootPoint>();
+
+		public UnityEngine.Transform ShootPoint => ShootPointC.Value;
+
+		public bool TryGetShootPoint(out UnityEngine.Transform value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.Attack.ShootPoint component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(UnityEngine.Transform);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddShootPoint(UnityEngine.Transform value)
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Attack.ShootPoint() {Value = value});
+		}
+
+		public Runtime.Gameplay.Features.Attack.MustCancelAttack MustCancelAttackC => GetComponent<Runtime.Gameplay.Features.Attack.MustCancelAttack>();
+
+		public Runtime.Utilities.Conditions.ICompositeCondition MustCancelAttack => MustCancelAttackC.Value;
+
+		public bool TryGetMustCancelAttack(out Runtime.Utilities.Conditions.ICompositeCondition value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.Attack.MustCancelAttack component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Conditions.ICompositeCondition);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddMustCancelAttack(Runtime.Utilities.Conditions.ICompositeCondition value)
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Attack.MustCancelAttack() {Value = value});
+		}
+
+		public Runtime.Gameplay.Features.Attack.AttackCancelledEvent AttackCancelledEventC => GetComponent<Runtime.Gameplay.Features.Attack.AttackCancelledEvent>();
+
+		public Runtime.Utilities.Reactive.ReactiveEvent AttackCancelledEvent => AttackCancelledEventC.Value;
+
+		public bool TryGetAttackCancelledEvent(out Runtime.Utilities.Reactive.ReactiveEvent value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.Attack.AttackCancelledEvent component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Reactive.ReactiveEvent);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddAttackCancelledEvent()
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Attack.AttackCancelledEvent() { Value = new Runtime.Utilities.Reactive.ReactiveEvent() }); 
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddAttackCancelledEvent(Runtime.Utilities.Reactive.ReactiveEvent value)
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Attack.AttackCancelledEvent() {Value = value});
+		}
+
+		public Runtime.Gameplay.Features.Attack.AttackCooldownInitialTime AttackCooldownInitialTimeC => GetComponent<Runtime.Gameplay.Features.Attack.AttackCooldownInitialTime>();
+
+		public Runtime.Utilities.Reactive.ReactiveVariable<System.Single> AttackCooldownInitialTime => AttackCooldownInitialTimeC.Value;
+
+		public bool TryGetAttackCooldownInitialTime(out Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.Attack.AttackCooldownInitialTime component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Reactive.ReactiveVariable<System.Single>);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddAttackCooldownInitialTime()
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Attack.AttackCooldownInitialTime() { Value = new Runtime.Utilities.Reactive.ReactiveVariable<System.Single>() }); 
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddAttackCooldownInitialTime(Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Attack.AttackCooldownInitialTime() {Value = value});
+		}
+
+		public Runtime.Gameplay.Features.Attack.AttackCooldownCurrentTime AttackCooldownCurrentTimeC => GetComponent<Runtime.Gameplay.Features.Attack.AttackCooldownCurrentTime>();
+
+		public Runtime.Utilities.Reactive.ReactiveVariable<System.Single> AttackCooldownCurrentTime => AttackCooldownCurrentTimeC.Value;
+
+		public bool TryGetAttackCooldownCurrentTime(out Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.Attack.AttackCooldownCurrentTime component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Reactive.ReactiveVariable<System.Single>);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddAttackCooldownCurrentTime()
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Attack.AttackCooldownCurrentTime() { Value = new Runtime.Utilities.Reactive.ReactiveVariable<System.Single>() }); 
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddAttackCooldownCurrentTime(Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Attack.AttackCooldownCurrentTime() {Value = value});
+		}
+
+		public Runtime.Gameplay.Features.Attack.InAttackCooldown InAttackCooldownC => GetComponent<Runtime.Gameplay.Features.Attack.InAttackCooldown>();
+
+		public Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean> InAttackCooldown => InAttackCooldownC.Value;
+
+		public bool TryGetInAttackCooldown(out Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean> value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.Attack.InAttackCooldown component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean>);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddInAttackCooldown()
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Attack.InAttackCooldown() { Value = new Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean>() }); 
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddInAttackCooldown(Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean> value)
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Attack.InAttackCooldown() {Value = value});
 		}
 
 		public Runtime.Gameplay.Features.ApplyDamage.ApplyDamageRequest ApplyDamageRequestC => GetComponent<Runtime.Gameplay.Features.ApplyDamage.ApplyDamageRequest>();

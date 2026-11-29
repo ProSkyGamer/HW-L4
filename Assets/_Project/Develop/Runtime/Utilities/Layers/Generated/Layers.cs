@@ -18,4 +18,13 @@ public static class Layers
 
 	 public static readonly int UILayer = UnityEngine.LayerMask.NameToLayer("UI");
 	 public static readonly int UILayerMask = 1 << UILayer;
+
+	 public static readonly int EntitiesLayer = UnityEngine.LayerMask.NameToLayer("Entities");
+	 public static readonly int EntitiesLayerMask = 1 << EntitiesLayer;
+
+	 public static readonly int EnviromentLayer = UnityEngine.LayerMask.NameToLayer("Enviroment");
+	 public static readonly int EnviromentLayerMask = 1 << EnviromentLayer;
+
+	 public static readonly int ProjectileLayer = UnityEngine.LayerMask.NameToLayer("Projectile");
+	 public static readonly int ProjectileLayerMask = 1 << ProjectileLayer;
 }

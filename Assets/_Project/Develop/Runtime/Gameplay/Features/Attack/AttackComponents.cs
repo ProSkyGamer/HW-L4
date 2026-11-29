@@ -1,0 +1,91 @@
+#region
+
+using Runtime.Gameplay.EntitiesCore;
+using Runtime.Utilities.Conditions;
+using Runtime.Utilities.Reactive;
+using UnityEngine;
+
+#endregion
+
+namespace Runtime.Gameplay.Features.Attack
+{
+    public class StartAttackRequest : IEntityComponent
+    {
+        public ReactiveEvent Value;
+    }
+
+    public class StartAttackEvent : IEntityComponent
+    {
+        public ReactiveEvent Value;
+    }
+
+    public class EndAttackEvent : IEntityComponent
+    {
+        public ReactiveEvent Value;
+    }
+
+    public class AttackProcessInitialTime : IEntityComponent
+    {
+        public ReactiveVariable<float> Value;
+    }
+
+    public class AttackProcessCurrentTime : IEntityComponent
+    {
+        public ReactiveVariable<float> Value;
+    }
+
+    public class InAttackProcess : IEntityComponent
+    {
+        public ReactiveVariable<bool> Value;
+    }
+
+    public class CanStartAttack : IEntityComponent
+    {
+        public ICompositeCondition Value;
+    }
+
+    public class AttackDelayTime : IEntityComponent
+    {
+        public ReactiveVariable<float> Value;
+    }
+
+    public class AttackDelayEndEvent : IEntityComponent
+    {
+        public ReactiveEvent Value;
+    }
+
+    public class InstantAttackDamage : IEntityComponent
+    {
+        public ReactiveVariable<float> Value;
+    }
+
+    public class ShootPoint : IEntityComponent
+    {
+        public Transform Value;
+    }
+
+    public class MustCancelAttack : IEntityComponent
+    {
+        public ICompositeCondition Value;
+    }
+
+    public class AttackCancelledEvent : IEntityComponent
+    {
+        public ReactiveEvent Value;
+    }
+
+    public class AttackCooldownInitialTime : IEntityComponent
+    {
+        public ReactiveVariable<float> Value;
+    }
+
+    public class AttackCooldownCurrentTime : IEntityComponent
+    {
+        public ReactiveVariable<float> Value;
+    }
+
+    public class InAttackCooldown : IEntityComponent
+    {
+        public ReactiveVariable<bool> Value;
+    }
+}
