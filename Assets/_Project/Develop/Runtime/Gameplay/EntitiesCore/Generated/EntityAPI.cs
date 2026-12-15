@@ -98,6 +98,30 @@ namespace Runtime.Gameplay.EntitiesCore
 			return AddComponent(new Runtime.Gameplay.Features.Teleportation.TeleportInitiatedEvent() {Value = value});
 		}
 
+		public Runtime.Gameplay.Features.Teleportation.TeleportRequest TeleportRequestC => GetComponent<Runtime.Gameplay.Features.Teleportation.TeleportRequest>();
+
+		public Runtime.Utilities.Reactive.ReactiveEvent<UnityEngine.Vector3> TeleportRequest => TeleportRequestC.Value;
+
+		public bool TryGetTeleportRequest(out Runtime.Utilities.Reactive.ReactiveEvent<UnityEngine.Vector3> value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.Teleportation.TeleportRequest component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Reactive.ReactiveEvent<UnityEngine.Vector3>);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddTeleportRequest()
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Teleportation.TeleportRequest() { Value = new Runtime.Utilities.Reactive.ReactiveEvent<UnityEngine.Vector3>() }); 
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddTeleportRequest(Runtime.Utilities.Reactive.ReactiveEvent<UnityEngine.Vector3> value)
+		{
+			return AddComponent(new Runtime.Gameplay.Features.Teleportation.TeleportRequest() {Value = value});
+		}
+
 		public Runtime.Gameplay.Features.Teleportation.IsTeleportAvailable IsTeleportAvailableC => GetComponent<Runtime.Gameplay.Features.Teleportation.IsTeleportAvailable>();
 
 		public Runtime.Utilities.Conditions.ICompositeCondition IsTeleportAvailable => IsTeleportAvailableC.Value;
@@ -134,54 +158,6 @@ namespace Runtime.Gameplay.EntitiesCore
 		public Runtime.Gameplay.EntitiesCore.Entity AddCanTeleportNow(Runtime.Utilities.Conditions.ICompositeCondition value)
 		{
 			return AddComponent(new Runtime.Gameplay.Features.Teleportation.CanTeleportNow() {Value = value});
-		}
-
-		public Runtime.Gameplay.Features.Teleportation.RandomTeleportRequest RandomTeleportRequestC => GetComponent<Runtime.Gameplay.Features.Teleportation.RandomTeleportRequest>();
-
-		public Runtime.Utilities.Reactive.ReactiveEvent RandomTeleportRequest => RandomTeleportRequestC.Value;
-
-		public bool TryGetRandomTeleportRequest(out Runtime.Utilities.Reactive.ReactiveEvent value)
-		{
-			bool result = TryGetComponent(out Runtime.Gameplay.Features.Teleportation.RandomTeleportRequest component);
-			 if(result)
-				value = component.Value;
-			else
-				value = default(Runtime.Utilities.Reactive.ReactiveEvent);
-			return result;
-		}
-
-		public Runtime.Gameplay.EntitiesCore.Entity AddRandomTeleportRequest()
-		{
-			return AddComponent(new Runtime.Gameplay.Features.Teleportation.RandomTeleportRequest() { Value = new Runtime.Utilities.Reactive.ReactiveEvent() }); 
-		}
-
-		public Runtime.Gameplay.EntitiesCore.Entity AddRandomTeleportRequest(Runtime.Utilities.Reactive.ReactiveEvent value)
-		{
-			return AddComponent(new Runtime.Gameplay.Features.Teleportation.RandomTeleportRequest() {Value = value});
-		}
-
-		public Runtime.Gameplay.Features.Teleportation.TargetedTeleportRequest TargetedTeleportRequestC => GetComponent<Runtime.Gameplay.Features.Teleportation.TargetedTeleportRequest>();
-
-		public Runtime.Utilities.Reactive.ReactiveEvent TargetedTeleportRequest => TargetedTeleportRequestC.Value;
-
-		public bool TryGetTargetedTeleportRequest(out Runtime.Utilities.Reactive.ReactiveEvent value)
-		{
-			bool result = TryGetComponent(out Runtime.Gameplay.Features.Teleportation.TargetedTeleportRequest component);
-			 if(result)
-				value = component.Value;
-			else
-				value = default(Runtime.Utilities.Reactive.ReactiveEvent);
-			return result;
-		}
-
-		public Runtime.Gameplay.EntitiesCore.Entity AddTargetedTeleportRequest()
-		{
-			return AddComponent(new Runtime.Gameplay.Features.Teleportation.TargetedTeleportRequest() { Value = new Runtime.Utilities.Reactive.ReactiveEvent() }); 
-		}
-
-		public Runtime.Gameplay.EntitiesCore.Entity AddTargetedTeleportRequest(Runtime.Utilities.Reactive.ReactiveEvent value)
-		{
-			return AddComponent(new Runtime.Gameplay.Features.Teleportation.TargetedTeleportRequest() {Value = value});
 		}
 
 		public Runtime.Gameplay.Features.Teleportation.TargetedTeleportSpreadAngle TargetedTeleportSpreadAngleC => GetComponent<Runtime.Gameplay.Features.Teleportation.TargetedTeleportSpreadAngle>();
@@ -254,30 +230,6 @@ namespace Runtime.Gameplay.EntitiesCore
 		public Runtime.Gameplay.EntitiesCore.Entity AddTeleportAroundTargetMaxDistance(Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
 		{
 			return AddComponent(new Runtime.Gameplay.Features.Teleportation.TeleportAroundTargetMaxDistance() {Value = value});
-		}
-
-		public Runtime.Gameplay.Features.Teleportation.AroundTargetTeleportRequest AroundTargetTeleportRequestC => GetComponent<Runtime.Gameplay.Features.Teleportation.AroundTargetTeleportRequest>();
-
-		public Runtime.Utilities.Reactive.ReactiveEvent AroundTargetTeleportRequest => AroundTargetTeleportRequestC.Value;
-
-		public bool TryGetAroundTargetTeleportRequest(out Runtime.Utilities.Reactive.ReactiveEvent value)
-		{
-			bool result = TryGetComponent(out Runtime.Gameplay.Features.Teleportation.AroundTargetTeleportRequest component);
-			 if(result)
-				value = component.Value;
-			else
-				value = default(Runtime.Utilities.Reactive.ReactiveEvent);
-			return result;
-		}
-
-		public Runtime.Gameplay.EntitiesCore.Entity AddAroundTargetTeleportRequest()
-		{
-			return AddComponent(new Runtime.Gameplay.Features.Teleportation.AroundTargetTeleportRequest() { Value = new Runtime.Utilities.Reactive.ReactiveEvent() }); 
-		}
-
-		public Runtime.Gameplay.EntitiesCore.Entity AddAroundTargetTeleportRequest(Runtime.Utilities.Reactive.ReactiveEvent value)
-		{
-			return AddComponent(new Runtime.Gameplay.Features.Teleportation.AroundTargetTeleportRequest() {Value = value});
 		}
 
 		public Runtime.Gameplay.Features.Teleportation.AroundTargetTeleportMinSwitchDistance AroundTargetTeleportMinSwitchDistanceC => GetComponent<Runtime.Gameplay.Features.Teleportation.AroundTargetTeleportMinSwitchDistance>();

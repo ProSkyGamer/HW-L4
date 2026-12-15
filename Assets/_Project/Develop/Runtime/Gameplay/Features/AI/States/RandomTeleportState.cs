@@ -1,9 +1,10 @@
 #region
 
 using Runtime.Gameplay.EntitiesCore;
-using Runtime.Utilities.Conditions;
 using Runtime.Utilities.Reactive;
 using Runtime.Utilities.StateMachine;
+using UnityEngine;
+using Random = UnityEngine.Random;
 
 #endregion
 
@@ -11,30 +12,33 @@ namespace Runtime.Gameplay.Features.AI.States
 {
     public class RandomTeleportState : State, IUpdatableState
     {
-        // я вижу, что этот, что другой телепортационный стейт идентичны
-        // и стоило бы наверное прокидывать сам ивент извне
-        // но я уже оставлю так это, чисто для большей читаемости
-        // если что это не так уж и сложно зарефакторить в один общий класс
-
-        private readonly ReactiveEvent _teleportRequest;
-        private readonly ICompositeCondition _canTeleportNow;
-        private readonly ICompositeCondition _isTeleportAvailable;
-
-        private bool CanProcessTeleport => _isTeleportAvailable.Evaluate() && _canTeleportNow.Evaluate();
+        private readonly ReactiveEvent<Vector3> _teleportRequest;
+        private readonly ReactiveVariable<float> _teleportRadius;
+        private readonly Transform _transform;
 
         public RandomTeleportState(Entity entity)
         {
-            _teleportRequest = entity.RandomTeleportRequest;
-            _canTeleportNow = entity.CanTeleportNow;
-            _isTeleportAvailable = entity.IsTeleportAvailable;
+            _teleportRequest = entity.TeleportRequest;
+            _teleportRadius = entity.TeleportRadius;
+            _transform = entity.Transform;
+        }
+
+        public override void Enter()
+        {
+            base.Enter();
+
+            _teleportRequest?.Invoke(GetRandomPositionInRange(_transform.position, _teleportRadius.Value));
         }
 
         public void Update(float deltaTime)
         {
-            if (CanProcessTeleport == false)
-                return;
+        }
 
-            _teleportRequest?.Invoke();
+        private Vector3 GetRandomPositionInRange(Vector3 position, float range)
+        {
+            Vector2 randomCirclePosition = Random.insideUnitCircle;
+
+            return position + new Vector3(randomCirclePosition.x, 0f, randomCirclePosition.y) * range;
         }
     }
 }

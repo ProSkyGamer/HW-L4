@@ -20,7 +20,6 @@ namespace Runtime.Gameplay.Features.AI.States
 
         public TargetedTeleportTriggerState(Entity entity)
         {
-            _teleportRequest = entity.TargetedTeleportRequest;
             _canTeleportNow = entity.CanTeleportNow;
             _isTeleportAvailable = entity.IsTeleportAvailable;
         }

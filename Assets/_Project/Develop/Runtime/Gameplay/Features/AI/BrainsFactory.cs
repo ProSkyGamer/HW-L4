@@ -1,5 +1,6 @@
 #region
 
+using System;
 using Runtime.Gameplay.EntitiesCore;
 using Runtime.Gameplay.Features.AI.States;
 using Runtime.Gameplay.Features.TargetSelection;
@@ -23,69 +24,72 @@ namespace Runtime.Gameplay.Features.AI
             _brainsContext = _container.Resolve<AIBrainsContext>();
         }
 
-        public StateMachineBrain CreateGhostBrainFor(Entity entity)
+        public StateMachineBrain CreateGhostRandomTeleportBrainFor(Entity entity)
         {
-            AIStateMachine teleportStateMachine = CreateTeleportStateMachine(entity);
-
-            StateMachineBrain ghostBrain = new(teleportStateMachine);
-
-            _brainsContext.SetFor(entity, ghostBrain);
-
-            return ghostBrain;
+            return CreateBrainFor(entity, CreateRandomTeleportStateMachine(entity));
         }
 
-        private AIStateMachine CreateTeleportStateMachine(Entity entity)
+        public StateMachineBrain CreateGhostTargetedTeleportBrainFor(Entity entity)
+        {
+            return CreateBrainFor(entity, CreateTargetedTeleportStateMachine(entity));
+        }
+
+        public StateMachineBrain CreateHeroBrainFor(Entity entity)
+        {
+            return CreateBrainFor(entity, CreateHeroStateMachine(entity));
+        }
+
+        private StateMachineBrain CreateBrainFor(Entity entity, AIStateMachine stateMachine)
+        {
+            StateMachineBrain brain = new(stateMachine);
+
+            _brainsContext.SetFor(entity, brain);
+
+            return brain;
+        }
+
+        private AIStateMachine CreateRandomTeleportStateMachine(Entity entity)
         {
             IdleState idleState = new();
-            RandomTeleportState randomTeleportationState = new(entity);
+            RandomTeleportState randomTeleportState = new(entity);
 
-            TargetedTeleportTriggerState targetedTeleportTriggerState = new(entity);
-            AroundTargetTeleportTriggerState aroundTargetTeleportTriggerState = new(entity);
+            AIStateMachine stateMachine = new();
+            stateMachine.AddState(idleState);
+            stateMachine.AddState(randomTeleportState);
 
-            AIStateMachine targetedTeleportStateMachine = new();
-            targetedTeleportStateMachine.AddState(targetedTeleportTriggerState);
-            targetedTeleportStateMachine.AddState(aroundTargetTeleportTriggerState);
+            stateMachine.AddTransition(idleState, randomTeleportState, Condition(() => CanTeleport(entity)));
+            stateMachine.AddTransition(randomTeleportState, idleState, Condition(() => true));
 
-            ICompositeCondition aroundTeleportToTargetedTeleportCondition = new CompositeCondition()
-                .Add(new FuncCondition(() =>
-                    (entity.CurrentTarget.Value.Transform.position - entity.Transform.position).magnitude >
-                    entity.AroundTargetTeleportMinSwitchDistance.Value));
+            return stateMachine;
+        }
 
-            ICompositeCondition targetedTeleportToAroundTeleportCondition = new CompositeCondition()
-                .Add(new FuncCondition(() => (entity.CurrentTarget.Value.Transform.position - entity.Transform.position).magnitude <=
-                                             entity.AroundTargetTeleportMinSwitchDistance.Value));
+        private AIStateMachine CreateTargetedTeleportStateMachine(Entity entity)
+        {
+            IdleState idleState = new();
+            TargetedTeleportState targetedTeleportState = new(entity);
+            AroundTargetTeleportState aroundTargetTeleportState = new(entity);
 
-            targetedTeleportStateMachine.AddTransition(targetedTeleportTriggerState, aroundTargetTeleportTriggerState,
-                targetedTeleportToAroundTeleportCondition);
+            bool HasTarget() => entity.CurrentTarget.Value != null;
 
-            targetedTeleportStateMachine.AddTransition(aroundTargetTeleportTriggerState, targetedTeleportTriggerState,
-                aroundTeleportToTargetedTeleportCondition);
+            bool HasEnoughEnergyReserve() =>
+                (float)entity.CurrentEnergy.Value / entity.MaxEnergy.Value >= entity.ReservedEnergyPercentage.Value;
 
-            AIStateMachine aiStateMachine = new();
-            aiStateMachine.AddState(idleState);
-            aiStateMachine.AddState(randomTeleportationState);
-            aiStateMachine.AddState(targetedTeleportStateMachine);
+            bool IsTargetFarEnough() =>
+                (entity.CurrentTarget.Value.Transform.position - entity.Transform.position).magnitude >
+                entity.AroundTargetTeleportMinSwitchDistance.Value;
 
-            ICompositeCondition targetedTeleportToIdleCondition = new CompositeCondition(LogicOperation.Or)
-                .Add(new FuncCondition(() => (float)entity.CurrentEnergy.Value / entity.MaxEnergy.Value < entity.ReservedEnergyPercentage.Value))
-                .Add(new FuncCondition(() => entity.CurrentTarget.Value == null));
+            bool CanStartTeleport() => CanTeleport(entity) && HasEnoughEnergyReserve() && HasTarget();
 
-            ICompositeCondition idleToTargetedTeleportCondition = new CompositeCondition()
-                .Add(new FuncCondition(() => (float)entity.CurrentEnergy.Value / entity.MaxEnergy.Value >= entity.ReservedEnergyPercentage.Value))
-                .Add(new FuncCondition(() => entity.CurrentTarget.Value != null));
+            AIStateMachine stateMachine = new();
+            stateMachine.AddState(idleState);
+            stateMachine.AddState(targetedTeleportState);
+            stateMachine.AddState(aroundTargetTeleportState);
 
-            ICompositeCondition randomTeleportToIdleCondition = new CompositeCondition(LogicOperation.Or)
-                .Add(new FuncCondition(() => entity.CurrentEnergy.Value <= entity.EnergyCostPerTeleport.Value))
-                .Add(new FuncCondition(() => entity.CurrentTarget.Value != null));
+            stateMachine.AddTransition(idleState, targetedTeleportState, Condition(() => CanStartTeleport() && IsTargetFarEnough()));
+            stateMachine.AddTransition(idleState, aroundTargetTeleportState, Condition(() => CanStartTeleport() && IsTargetFarEnough() == false));
 
-            ICompositeCondition idleToRandomTeleportCondition = new CompositeCondition()
-                .Add(new FuncCondition(() => entity.CurrentEnergy.Value >= entity.EnergyCostPerTeleport.Value))
-                .Add(new FuncCondition(() => entity.CurrentTarget.Value == null));
-
-            aiStateMachine.AddTransition(targetedTeleportStateMachine, idleState, targetedTeleportToIdleCondition);
-            aiStateMachine.AddTransition(idleState, targetedTeleportStateMachine, idleToTargetedTeleportCondition);
-            aiStateMachine.AddTransition(randomTeleportationState, idleState, randomTeleportToIdleCondition);
-            aiStateMachine.AddTransition(idleState, randomTeleportationState, idleToRandomTeleportCondition);
+            stateMachine.AddTransition(targetedTeleportState, idleState, Condition(() => true));
+            stateMachine.AddTransition(aroundTargetTeleportState, idleState, Condition(() => true));
 
             ITargetSelector targetSelector = new TargetSelector(entity,
                 TargetComparisonConditions.WithLowestHealth,
@@ -97,12 +101,45 @@ namespace Runtime.Gameplay.Features.AI
             );
 
             FindTargetState findTargetState = new(entity, targetSelector, _entitiesLiveContext);
-            AIParallelState parallelState = new(findTargetState, aiStateMachine);
+            AIParallelState parallelState = new(findTargetState, stateMachine);
 
             AIStateMachine parallelStateMachine = new();
             parallelStateMachine.AddState(parallelState);
 
             return parallelStateMachine;
+        }
+
+        private AIStateMachine CreateHeroStateMachine(Entity entity)
+        {
+            HeroIdleState idleState = new(entity);
+            AttackState attackState = new(entity);
+            AttackCooldownState attackCooldownState = new(entity);
+
+            bool IsAttackTimeOver() => entity.AttackProcessCurrentTime.Value >= entity.AttackProcessInitialTime.Value;
+
+            AIStateMachine stateMachine = new();
+            stateMachine.AddState(idleState);
+            stateMachine.AddState(attackState);
+            stateMachine.AddState(attackCooldownState);
+
+            stateMachine.AddTransition(idleState, attackState, Condition(() => idleState.IsAttackRequested && entity.CanStartAttack.Evaluate()));
+
+            stateMachine.AddTransition(attackState, idleState, Condition(() => IsAttackTimeOver() == false && entity.MustCancelAttack.Evaluate()));
+            stateMachine.AddTransition(attackState, attackCooldownState, Condition(IsAttackTimeOver));
+
+            stateMachine.AddTransition(attackCooldownState, idleState, Condition(() => entity.AttackCooldownCurrentTime.Value <= 0f));
+
+            return stateMachine;
+        }
+
+        private static bool CanTeleport(Entity entity)
+        {
+            return entity.IsTeleportAvailable.Evaluate() && entity.CanTeleportNow.Evaluate();
+        }
+
+        private static ICompositeCondition Condition(Func<bool> predicate)
+        {
+            return new CompositeCondition().Add(new FuncCondition(predicate));
         }
     }
 }

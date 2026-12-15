@@ -31,10 +31,11 @@ public class TestGameplay : MonoBehaviour
     public void Run()
     {
         _mainHeroEntity = _entitiesFactory.CreateRigidbodyEntity(new Vector3(3f, 0f, 3f));
+        _brainsFactory.CreateHeroBrainFor(_mainHeroEntity);
         _mainHeroEntity.AddEntityTeam(new ReactiveVariable<Teams>(Teams.MainCharacter));
 
         _enemyEntity = _entitiesFactory.CreateGhostEntity(new Vector3(0f, 0f, 0f));
-        _brainsFactory.CreateGhostBrainFor(_enemyEntity);
+        _brainsFactory.CreateGhostRandomTeleportBrainFor(_enemyEntity);
         _enemyEntity.AddEntityTeam(new ReactiveVariable<Teams>(Teams.Enemies));
 
         _isRunning = true;

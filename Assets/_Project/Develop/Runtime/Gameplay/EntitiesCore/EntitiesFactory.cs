@@ -51,6 +51,7 @@ namespace Runtime.Gameplay.EntitiesCore
             AddHealthSystemTo(entity);
             AddRadiusDetectionTo(entity);
             AddAoEDamageSystemTo(entity);
+            AddAttackSystemTo(entity);
 
             entity
                 .AddContactLayerMask(Layers.DefaultLayerMask)
@@ -110,7 +111,6 @@ namespace Runtime.Gameplay.EntitiesCore
             AddRadiusDetectionTo(entity);
             AddAoEDamageSystemTo(entity);
             AddTeleportationSystemTo(entity);
-            AddAttackSystemTo(entity);
 
             entity
                 .AddContactLayerMask(Layers.DefaultLayerMask)
@@ -310,9 +310,7 @@ namespace Runtime.Gameplay.EntitiesCore
                 .AddTeleportInitialCooldown(new ReactiveVariable<float>(5f))
                 .AddTeleportationCurrentCooldown()
                 .AddTeleportInitiatedEvent()
-                .AddRandomTeleportRequest()
-                .AddTargetedTeleportRequest()
-                .AddAroundTargetTeleportRequest()
+                .AddTeleportRequest()
                 ;
 
             ICompositeCondition canTeleportNow = new CompositeCondition()
@@ -323,9 +321,7 @@ namespace Runtime.Gameplay.EntitiesCore
 
             entity
                 .AddSystem(new TeleportationCooldownProcessSystem())
-                .AddSystem(new RandomTeleportationSystem())
-                .AddSystem(new TargetedTeleportationSystem())
-                .AddSystem(new AroundTargetTeleportationSystem())
+                .AddSystem(new TeleportationSystem())
                 ;
         }
 
@@ -348,12 +344,6 @@ namespace Runtime.Gameplay.EntitiesCore
                 ;
 
             entity
-                .AddSystem(new AttackCancelSystem())
-                .AddSystem(new StartAttackSystem())
-                .AddSystem(new AttackProcessTimerSystem())
-                .AddSystem(new AttackDelayEndTriggerSystem())
-                .AddSystem(new EndAttackSystem())
-                .AddSystem(new AttackCooldownTimerSystem())
                 .AddSystem(new InstantShootSystem(this))
                 ;
         }

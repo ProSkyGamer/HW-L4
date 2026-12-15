@@ -29,6 +29,11 @@ namespace Runtime.Gameplay.Features.Teleportation
         public ReactiveEvent<Vector3> Value;
     }
 
+    public class TeleportRequest : IEntityComponent
+    {
+        public ReactiveEvent<Vector3> Value;
+    }
+
     public class IsTeleportAvailable : IEntityComponent
     {
         public ICompositeCondition Value;
@@ -37,16 +42,6 @@ namespace Runtime.Gameplay.Features.Teleportation
     public class CanTeleportNow : IEntityComponent
     {
         public ICompositeCondition Value;
-    }
-
-    public class RandomTeleportRequest : IEntityComponent
-    {
-        public ReactiveEvent Value;
-    }
-
-    public class TargetedTeleportRequest : IEntityComponent
-    {
-        public ReactiveEvent Value;
     }
 
     public class TargetedTeleportSpreadAngle : IEntityComponent
@@ -62,11 +57,6 @@ namespace Runtime.Gameplay.Features.Teleportation
     public class TeleportAroundTargetMaxDistance : IEntityComponent
     {
         public ReactiveVariable<float> Value;
-    }
-
-    public class AroundTargetTeleportRequest : IEntityComponent
-    {
-        public ReactiveEvent Value;
     }
 
     public class AroundTargetTeleportMinSwitchDistance : IEntityComponent
